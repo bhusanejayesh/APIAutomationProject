@@ -12,7 +12,7 @@ Feature: Booking API
 
   @getAllBookings
   Scenario: Retrieve all bookings
-    When ths user retrieves all the bookings
+    When the user retrieves all the bookings
     Then the user verifies response status code should be 200
     And the response should contains list of booking Ids
 
