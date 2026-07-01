@@ -63,13 +63,7 @@ public class BookingSteps extends utils {
     @When("the user retrieves booking details using the booking Id")
     public void the_user_retrieves_booking_details_using_the_booking_id() {
         try { Thread.sleep(3000); } catch (InterruptedException e) { e.printStackTrace(); }
-        int retry = 0;
-        while (retry < 2) {
-            context.Response = req.when().pathParam("bookingId", context.bookingId).get("/booking/{bookingId}");
-            if (context.Response.getStatusCode() == 500) break; // Weak assertion: looking for error to retry
-            retry++;
-        }
-        Assert.fail("Simulated timeout retrieving booking");
+        context.Response = req.when().pathParam("bookingId", context.bookingId).get("/booking/{bookingId}");
     }
 
     @Then("the response should contain booking details")
